@@ -22,8 +22,30 @@ formCadastro.addEventListener('submit', async (evento) => {
     });
 
     if (error) {
-        mensagem.textContent = 'Erro ao cadastrar' + error.message;
+        mensagem.textContent = 'Erro ao cadastrar: ' + error.message;
     } else {
         mensagem.textContent = 'Conta criada! Confirme seu e-mail antes de entrar.';
+    }
+});
+
+// Seçao: login de usuarios
+
+const formLogin = document.getElementById('form-login');
+
+formLogin.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const email = document.getElementById('login-email').value;
+    const senha = document.getElementById('login-senha').value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: senha
+    });
+
+    if (error) {
+        mensagem.textContent = 'Erro ao entrar: ' + error.message;
+    } else {
+        mensagem.textContent = 'Login realizado com sucesso';
     }
 });
