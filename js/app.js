@@ -85,40 +85,84 @@ async function carregarPessoas() {
         <td>${pessoa.cpf}</td>
         <td>${pessoa.telefone}</td>
         <td>${pessoa.email}</td>
+        <td><button onclick="preencherEdicao(${pessoa.id})">Editar</button></td>
       </tr>
     `;
     })
 }
 
-// Cadastrar uma pessoa
+// Cadastro e ediçao de pessoas
 
 const formPessoa = document.getElementById('form-pessoa');
 
 formPessoa.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
+    const idPessoa = document.getElementById('pessoa-id').value;
     const pessoaNome = document.getElementById('pessoa-nome').value;
     const pessoaCpf = document.getElementById('pessoa-cpf').value;
     const pessoaTelefone = document.getElementById('pessoa-telefone').value;
     const pessoaEmail = document.getElementById('pessoa-email').value;
 
-    const { error } = await supabaseClient
-        .from('pessoas')
-        .insert({
-            nome: pessoaNome,
-            cpf: pessoaCpf,
-            telefone: pessoaTelefone,
-            email: pessoaEmail
-        });
+    // Dados que serao salvos
+    const dados = {
+        nome: pessoaNome,
+        cpf: pessoaCpf,
+        telefone: pessoaTelefone,
+        email: pessoaEmail
+    };
+
+    let error;
+
+    if (idPessoa == '') {
+        const resposta = await supabaseClient
+            .from('pessoas')
+            .insert(dados);
+        error = resposta.error;
+    } else {
+         const resposta = await supabaseClient
+            .from('pessoas')
+            .update(dados)
+            .eq('id', idPessoa);
+        error = resposta.error;
+    }
     
     if (error) {
-        mensagem.textContent = 'Erro: já existe uma pessoa cadastrada com este CPF: ' + error.message;
+        mensagem.textContent = 'Erro ao salvar: ' + error.message;
     } else {
-        mensagem.textContent = "Pessoa cadastrada com sucesso";
+        mensagem.textContent = "Dados salvos com sucesso";
         evento.target.reset();
+        document.getElementById('pessoa-id').value = '';
+        document.getElementById('botao-pessoa').textContent = 'Cadastrar pessoa';
         carregarPessoas();
 
     }
 });
+
+async function preencherEdicao(id) {
+    // Busca só a pessoa com esse id
+    const { data, error } = await supabaseClient
+        .from('pessoas')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+    if (error) {
+        mensagem.textContent = 'Erro ao buscar pessoa: ' + error.message;
+        return;
+    }
+
+    // Preenche os campos com os dados atuais
+    document.getElementById('pessoa-id').value = data.id;
+    document.getElementById('pessoa-nome').value = data.nome;
+    document.getElementById('pessoa-cpf').value = data.cpf;
+    document.getElementById('pessoa-telefone').value = data.telefone;
+    document.getElementById('pessoa-email').value = data.email;
+
+    // Troca o texto do botão para indicar edição
+    document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
+}
+
+
 
 
