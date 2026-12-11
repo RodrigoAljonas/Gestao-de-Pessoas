@@ -47,5 +47,46 @@ formLogin.addEventListener('submit', async (evento) => {
         mensagem.textContent = 'Erro ao entrar: ' + error.message;
     } else {
         mensagem.textContent = 'Login realizado com sucesso';
+
+    // Esconde os Formularios e mostra a Lista de pessoas
+    document.getElementById('area-cadastro').style.display = 'none';
+    document.getElementById('area-login').style.display = 'none';
+    areaPessoas.style.display = 'block';
+
+    carregarPessoas();
     }
 });
+
+// Seçao: Consulta de pessoas 
+const areaPessoas = document.getElementById('area-pessoas');
+const listaPessoas = document.getElementById('lista-pessoas');
+
+async function carregarPessoas() {
+
+    const { data, error } = await supabaseClient
+    .from('pessoas')
+    .select('*')
+    .order('nome');
+
+    if (error) {
+        mensagem.textContent = 'Erro ao carregar pessoas' + error.message;
+        return
+    }
+
+    // Limpa a tabela para nao duplicar
+    listaPessoas.innerHTML = '';
+
+    // Criar uma linha nova na tabela para cada pessoa recebida
+    data.forEach((pessoa) => {
+        listaPessoas.innerHTML += `
+      <tr>
+        <td>${pessoa.id}</td>
+        <td>${pessoa.cpf}</td>
+        <td>${pessoa.nome}</td>
+        <td>${pessoa.telefone}</td>
+        <td>${pessoa.email}</td>
+      </tr>
+    `;
+    })
+}
+
