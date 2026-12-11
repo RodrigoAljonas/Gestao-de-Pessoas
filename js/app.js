@@ -81,12 +81,44 @@ async function carregarPessoas() {
         listaPessoas.innerHTML += `
       <tr>
         <td>${pessoa.id}</td>
-        <td>${pessoa.cpf}</td>
         <td>${pessoa.nome}</td>
+        <td>${pessoa.cpf}</td>
         <td>${pessoa.telefone}</td>
         <td>${pessoa.email}</td>
       </tr>
     `;
     })
 }
+
+// Cadastrar uma pessoa
+
+const formPessoa = document.getElementById('form-pessoa');
+
+formPessoa.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const pessoaNome = document.getElementById('pessoa-nome').value;
+    const pessoaCpf = document.getElementById('pessoa-cpf').value;
+    const pessoaTelefone = document.getElementById('pessoa-telefone').value;
+    const pessoaEmail = document.getElementById('pessoa-email').value;
+
+    const { error } = await supabaseClient
+        .from('pessoas')
+        .insert({
+            nome: pessoaNome,
+            cpf: pessoaCpf,
+            telefone: pessoaTelefone,
+            email: pessoaEmail
+        });
+    
+    if (error) {
+        mensagem.textContent = 'Erro: já existe uma pessoa cadastrada com este CPF: ' + error.message;
+    } else {
+        mensagem.textContent = "Pessoa cadastrada com sucesso";
+        evento.target.reset();
+        carregarPessoas();
+
+    }
+});
+
 

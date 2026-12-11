@@ -32,6 +32,16 @@
 
     <section id="area-pessoas" style="display: none;">
         <h2>Pessoas cadastradas</h2>
+
+        <!-- Formulario para cadastrar uma pessoa -->
+        <form id="form-pessoa">
+            <input type="text" id="pessoa-nome" placeholder="Nome" required>
+            <input type="text" id="pessoa-cpf" placeholder="CPF" required>
+            <input type="tel" id="pessoa-telefone" placeholder="Telefone" required>
+            <input type="email" id="pessoa-email" placeholder="E-mail" required>
+            <button type="submit">Cadastrar pessoa</button>
+        </form>
+
         <table border="1">
             <thead>
                 <tr>
@@ -42,7 +52,7 @@
                     <th>Email</th>
                 </tr>
             </thead>
-            <tbody id="Lista-pessoas"></tbody>
+            <tbody id="lista-pessoas"></tbody>
         </table>
     </section>
 
