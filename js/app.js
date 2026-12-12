@@ -87,8 +87,8 @@ function renderizarPessoas(pessoas) {
       <tr>
         <td>${pessoa.id}</td>
         <td>${pessoa.nome}</td>
-        <td>${pessoa.cpf}</td>
-        <td>${pessoa.telefone}</td>
+        <td>${formatarCpf(pessoa.cpf)}</td>
+        <td>${formatarTelefone(pessoa.telefone)}</td>
         <td>${pessoa.email}</td>
         <td>
           <button onclick="preencherEdicao(${pessoa.id})">Editar</button>
@@ -104,8 +104,8 @@ document.getElementById('busca-pessoa').addEventListener('input', (evento) => {
 
     const filtradas = todasPessoas.filter((pessoa) =>
         pessoa.nome.toLowerCase().includes(termo) ||
-        pessoa.cpf.includes(termo) ||
-        pessoa.telefone.includes(termo) ||
+        somenteNumeros(pessoa.cpf).includes(somenteNumeros(termo)) ||
+        somenteNumeros(pessoa.telefone).includes(somenteNumeros(termo)) ||
         pessoa.email.toLowerCase().includes(termo)
     );
 
@@ -183,6 +183,7 @@ async function preencherEdicao(id) {
     document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
 }
 
+//  Excluir Pessoas
 async function excluirPessoa(id) {
     const confirmar = confirm('Tem certeza que deseja excluir esta pessoa?');
     if (!confirmar) {
@@ -200,6 +201,24 @@ async function excluirPessoa(id) {
         mensagem.textContent = 'Pessoa excluida com sucesso';
         carregarPessoas();
     }
+}
+
+// Formatar CPF e Telefone
+function somenteNumeros(texto){
+    return texto.replace(/\D/g, '');
+}
+
+function formatarCpf(cpf) {
+    const n = somenteNumeros(cpf);
+    if (n.length !== 11) return cpf;
+    return n.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+}       
+
+function formatarTelefone(telefone) {
+    const n = somenteNumeros(telefone);
+    if (n.length === 11) return n.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    if (n.length === 10) return n.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+    return telefone;
 }
 
 
