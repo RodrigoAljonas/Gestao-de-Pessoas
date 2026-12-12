@@ -73,11 +73,16 @@ async function carregarPessoas() {
         return
     }
 
-    // Limpa a tabela para nao duplicar
+    todasPessoas = data;
+    renderizarPessoas(data);
+}
+// Seção: busca de pessoas
+let todasPessoas = [];
+
+function renderizarPessoas(pessoas) {
     listaPessoas.innerHTML = '';
 
-    // Criar uma linha nova na tabela para cada pessoa recebida
-    data.forEach((pessoa) => {
+    pessoas.forEach((pessoa) => {
         listaPessoas.innerHTML += `
       <tr>
         <td>${pessoa.id}</td>
@@ -85,15 +90,29 @@ async function carregarPessoas() {
         <td>${pessoa.cpf}</td>
         <td>${pessoa.telefone}</td>
         <td>${pessoa.email}</td>
-        <td><button onclick="preencherEdicao(${pessoa.id})">Editar</button></td>
-        <td><button onclick="excluirPessoa(${pessoa.id})">Excluir</button></td>
+        <td>
+          <button onclick="preencherEdicao(${pessoa.id})">Editar</button>
+          <button onclick="excluirPessoa(${pessoa.id})">Excluir</button>
+        </td>
       </tr>
     `;
-    })
+    });
 }
 
-// Cadastro e ediçao de pessoas
+document.getElementById('busca-pessoa').addEventListener('input', (evento) => {
+    const termo = evento.target.value.toLowerCase();
 
+    const filtradas = todasPessoas.filter((pessoa) =>
+        pessoa.nome.toLowerCase().includes(termo) ||
+        pessoa.cpf.includes(termo) ||
+        pessoa.telefone.includes(termo) ||
+        pessoa.email.toLowerCase().includes(termo)
+    );
+
+    renderizarPessoas(filtradas);
+});
+
+// Cadastro e ediçao de pessoas
 const formPessoa = document.getElementById('form-pessoa');
 
 formPessoa.addEventListener('submit', async (evento) => {
