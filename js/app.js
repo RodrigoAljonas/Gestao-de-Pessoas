@@ -86,6 +86,7 @@ async function carregarPessoas() {
         <td>${pessoa.telefone}</td>
         <td>${pessoa.email}</td>
         <td><button onclick="preencherEdicao(${pessoa.id})">Editar</button></td>
+        <td><button onclick="excluirPessoa(${pessoa.id})">Excluir</button></td>
       </tr>
     `;
     })
@@ -161,6 +162,25 @@ async function preencherEdicao(id) {
 
     // Troca o texto do botão para indicar edição
     document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
+}
+
+async function excluirPessoa(id) {
+    const confirmar = confirm('Tem certeza que deseja excluir esta pessoa?');
+    if (!confirmar) {
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from('pessoas')
+        .delete()
+        .eq('id', id);
+
+    if (error) {
+        mensagem.textContent = 'Erro ao excluir: ' + error.message;
+    } else {
+        mensagem.textContent = 'Pessoa excluida com sucesso';
+        carregarPessoas();
+    }
 }
 
 
