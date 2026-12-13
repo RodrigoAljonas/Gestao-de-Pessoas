@@ -69,7 +69,9 @@ formLogin.addEventListener('submit', async (evento) => {
         mensagem.textContent = 'Erro ao entrar: ' + error.message;
     } else {
         mensagem.textContent = 'Login realizado com sucesso';
-};
+        mostrarAreaPessoas();
+    }
+});
 
 // Seçao: Consulta de pessoas 
 const areaPessoas = document.getElementById('area-pessoas');
@@ -234,4 +236,4 @@ function formatarTelefone(telefone) {
     if (n.length === 10) return n.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
     return telefone;
 }
-});
+
