@@ -101,14 +101,17 @@ function renderizarPessoas(pessoas) {
     pessoas.forEach((pessoa) => {
         listaPessoas.innerHTML += `
       <tr>
-        <td>${pessoa.id}</td>
-        <td>${pessoa.nome}</td>
-        <td>${formatarCpf(pessoa.cpf)}</td>
-        <td>${formatarTelefone(pessoa.telefone)}</td>
-        <td>${pessoa.email}</td>
-        <td>
-          <button onclick="preencherEdicao(${pessoa.id})">Editar</button>
-          <button onclick="excluirPessoa(${pessoa.id})">Excluir</button>
+        <td data-label="ID">${pessoa.id}</td>
+        <td data-label="Nome">${pessoa.nome}</td>
+        <td data-label="CPF">${formatarCpf(pessoa.cpf)}</td>
+        <td data-label="Telefone">${formatarTelefone(pessoa.telefone)}</td>
+        <td data-label="Nascimento">${formatarData(pessoa.data_nascimento)}</td>
+        <td data-label="Idade">${calcularIdade(pessoa.data_nascimento)}</td>
+        <td data-label="Sexo">${pessoa.sexo}</td>
+        <td data-label="Email">${pessoa.email}</td>
+        <td data-label="Ações">
+            <button onclick="preencherEdicao(${pessoa.id})">Editar</button>
+            <button onclick="excluirPessoa(${pessoa.id})">Excluir</button>
         </td>
       </tr>
     `;
@@ -139,13 +142,16 @@ formPessoa.addEventListener('submit', async (evento) => {
     const pessoaCpf = document.getElementById('pessoa-cpf').value;
     const pessoaTelefone = document.getElementById('pessoa-telefone').value;
     const pessoaEmail = document.getElementById('pessoa-email').value;
-
+    const pessoaNascimento = document.getElementById('pessoa-nascimento').value;
+    const pessoaSexo = document.getElementById('pessoa-sexo').value;
     // Dados que serao salvos
     const dados = {
         nome: pessoaNome,
         cpf: pessoaCpf,
         telefone: pessoaTelefone,
-        email: pessoaEmail
+        email: pessoaEmail,
+        data_nascimento: pessoaNascimento,
+        sexo: pessoaSexo
     };
 
     let error;
@@ -194,6 +200,8 @@ async function preencherEdicao(id) {
     document.getElementById('pessoa-cpf').value = data.cpf;
     document.getElementById('pessoa-telefone').value = data.telefone;
     document.getElementById('pessoa-email').value = data.email;
+    document.getElementById('pessoa-nascimento').value = data.data_nascimento;
+    document.getElementById('pessoa-sexo').value = data.sexo;
 
     // Troca o texto do botão para indicar edição
     document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
@@ -237,3 +245,24 @@ function formatarTelefone(telefone) {
     return telefone;
 }
 
+function formatarData(data) {
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano}`;
+}
+
+function calcularIdade(dataNascimento) {
+    const hoje = new Date();
+    const nascimento = new Date(dataNascimento);
+
+    let idade = hoje.getFullYear() - nascimento.getFullYear();
+
+    const aindaNaoFezAniversario =
+        hoje.getMonth() < nascimento.getMonth() ||
+        (hoje.getMonth() === nascimento.getMonth() && hoje.getDate() < nascimento.getDate());
+
+    if (aindaNaoFezAniversario) {
+        idade--;
+    }
+
+    return idade;
+}

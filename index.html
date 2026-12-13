@@ -40,17 +40,26 @@
             <input type="text" id="pessoa-cpf" placeholder="CPF" required>
             <input type="tel" id="pessoa-telefone" placeholder="Telefone" required>
             <input type="email" id="pessoa-email" placeholder="E-mail" required>
+            <input type="date" id="pessoa-nascimento" placeholder="Data Nascimento" required>
+            <select id="pessoa-sexo" required>
+                <option value="" hidden selected>Sexo</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+            </select>
             <button type="submit" id="botao-pessoa">Cadastrar pessoa</button>
             <input type="text" id="busca-pessoa" placeholder="Buscar por nome, CPF, telefone ou e-mail">
         </form>
 
         <table border="1">
-            <thead>
+           <thead>
                 <tr>
                     <th>ID</th>
                     <th>Nome</th>
                     <th>CPF</th>
                     <th>Telefone</th>
+                    <th>Nascimento</th>
+                    <th>Idade</th>
+                    <th>Sexo</th>
                     <th>Email</th>
                     <th>Ações</th>
                 </tr>
