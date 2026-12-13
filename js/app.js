@@ -5,6 +5,28 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 console.log('Cliente Supabase criado:', supabaseClient);
 
+// Seção: aguarda a confirmação do e-mail
+let verificacaoConfirmacao = null;
+
+function aguardarConfirmacao() {
+    // A cada 3 segundos, verifica se a sessão apareceu (ou seja, se o e-mail foi confirmado)
+    verificacaoConfirmacao = setInterval(async () => {
+        const { data } = await supabaseClient.auth.getSession();
+
+        if (data.session) {
+            clearInterval(verificacaoConfirmacao);
+            mostrarAreaPessoas();
+        }
+    }, 3000);
+}
+
+function mostrarAreaPessoas() {
+    document.getElementById('area-cadastro').style.display = 'none';
+    document.getElementById('area-login').style.display = 'none';
+    areaPessoas.style.display = 'block';
+    carregarPessoas();
+}
+
 // Seçao: Cadastro de usuarios
 const formCadastro = document.getElementById('form-cadastro');
 const mensagem = document.getElementById('mensagem');
@@ -25,11 +47,11 @@ formCadastro.addEventListener('submit', async (evento) => {
         mensagem.textContent = 'Erro ao cadastrar: ' + error.message;
     } else {
         mensagem.textContent = 'Conta criada! Confirme seu e-mail antes de entrar.';
+        aguardarConfirmacao();
     }
 });
 
 // Seçao: login de usuarios
-
 const formLogin = document.getElementById('form-login');
 
 formLogin.addEventListener('submit', async (evento) => {
@@ -47,15 +69,7 @@ formLogin.addEventListener('submit', async (evento) => {
         mensagem.textContent = 'Erro ao entrar: ' + error.message;
     } else {
         mensagem.textContent = 'Login realizado com sucesso';
-
-    // Esconde os Formularios e mostra a Lista de pessoas
-    document.getElementById('area-cadastro').style.display = 'none';
-    document.getElementById('area-login').style.display = 'none';
-    areaPessoas.style.display = 'block';
-
-    carregarPessoas();
-    }
-});
+};
 
 // Seçao: Consulta de pessoas 
 const areaPessoas = document.getElementById('area-pessoas');
@@ -220,7 +234,4 @@ function formatarTelefone(telefone) {
     if (n.length === 10) return n.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
     return telefone;
 }
-
-
-
-
+});
