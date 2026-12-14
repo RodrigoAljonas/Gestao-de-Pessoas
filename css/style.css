@@ -411,3 +411,31 @@ table:has(tbody:empty)::after {
     background: var(--perigo);
     filter: brightness(0.9);
 }
+
+#modal-editar {
+    width: min(90vw, 32rem);
+    padding: 1.5rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-painel);
+    box-shadow: 0 12px 40px oklch(0.25 0.03 260 / 0.25);
+}
+
+#modal-editar::backdrop {
+    background: oklch(0.25 0.03 260 / 0.45);
+}
+
+#modal-editar form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+#modal-editar .acoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+#botao-cancelar-modal {
+    background: var(--perigo);
+    border-color: var(--perigo);
+}

@@ -9,7 +9,6 @@ console.log('Cliente Supabase criado:', supabaseClient);
 let verificacaoConfirmacao = null;
 
 function aguardarConfirmacao() {
-    // A cada 3 segundos, verifica se a sessão apareceu (ou seja, se o e-mail foi confirmado)
     verificacaoConfirmacao = setInterval(async () => {
         const { data } = await supabaseClient.auth.getSession();
 
@@ -27,7 +26,7 @@ function mostrarAreaPessoas() {
     carregarPessoas();
 }
 
-// Seçao: Cadastro de usuarios
+// Seção: cadastro de usuários
 const formCadastro = document.getElementById('form-cadastro');
 const mensagem = document.getElementById('mensagem');
 
@@ -37,7 +36,6 @@ formCadastro.addEventListener('submit', async (evento) => {
     const email = document.getElementById('cadastro-email').value;
     const senha = document.getElementById('cadastro-senha').value;
 
-    // Pede ao Supabase para criar o usuario e aguarda a resposta
     const { error } = await supabaseClient.auth.signUp({
         email: email,
         password: senha
@@ -51,7 +49,7 @@ formCadastro.addEventListener('submit', async (evento) => {
     }
 });
 
-// Seçao: login de usuarios
+// Seção: login de usuários
 const formLogin = document.getElementById('form-login');
 
 formLogin.addEventListener('submit', async (evento) => {
@@ -73,27 +71,25 @@ formLogin.addEventListener('submit', async (evento) => {
     }
 });
 
-// Seçao: Consulta de pessoas 
+// Seção: consulta de pessoas
 const areaPessoas = document.getElementById('area-pessoas');
 const listaPessoas = document.getElementById('lista-pessoas');
+let todasPessoas = [];
 
 async function carregarPessoas() {
-
     const { data, error } = await supabaseClient
-    .from('pessoas')
-    .select('*')
-    .order('nome');
+        .from('pessoas')
+        .select('*')
+        .order('nome');
 
     if (error) {
-        mensagem.textContent = 'Erro ao carregar pessoas' + error.message;
-        return
+        mensagem.textContent = 'Erro ao carregar pessoas: ' + error.message;
+        return;
     }
 
     todasPessoas = data;
     renderizarPessoas(data);
 }
-// Seção: busca de pessoas
-let todasPessoas = [];
 
 function renderizarPessoas(pessoas) {
     listaPessoas.innerHTML = '';
@@ -118,6 +114,7 @@ function renderizarPessoas(pessoas) {
     });
 }
 
+// Seção: busca de pessoas
 document.getElementById('busca-pessoa').addEventListener('input', (evento) => {
     const termo = evento.target.value.toLowerCase();
 
@@ -131,71 +128,36 @@ document.getElementById('busca-pessoa').addEventListener('input', (evento) => {
     renderizarPessoas(filtradas);
 });
 
-// Cadastro e ediçao de pessoas
+// Seção: cadastro de pessoas
 const formPessoa = document.getElementById('form-pessoa');
 
 formPessoa.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
-    const idPessoa = document.getElementById('pessoa-id').value;
-    const pessoaNome = document.getElementById('pessoa-nome').value;
-    const pessoaCpf = document.getElementById('pessoa-cpf').value;
-    const pessoaTelefone = document.getElementById('pessoa-telefone').value;
-    const pessoaEmail = document.getElementById('pessoa-email').value;
-    const pessoaNascimento = document.getElementById('pessoa-nascimento').value;
-    const pessoaSexo = document.getElementById('pessoa-sexo').value;
-    // Dados que serao salvos
     const dados = {
-        nome: pessoaNome,
-        cpf: pessoaCpf,
-        telefone: pessoaTelefone,
-        email: pessoaEmail,
-        data_nascimento: pessoaNascimento,
-        sexo: pessoaSexo
+        nome: document.getElementById('pessoa-nome').value,
+        cpf: document.getElementById('pessoa-cpf').value,
+        telefone: document.getElementById('pessoa-telefone').value,
+        email: document.getElementById('pessoa-email').value,
+        data_nascimento: document.getElementById('pessoa-nascimento').value,
+        sexo: document.getElementById('pessoa-sexo').value
     };
 
-    let error;
+    const { error } = await supabaseClient
+        .from('pessoas')
+        .insert(dados);
 
-    if (idPessoa == '') {
-        const resposta = await supabaseClient
-            .from('pessoas')
-            .insert(dados);
-        error = resposta.error;
-    } else {
-         const resposta = await supabaseClient
-            .from('pessoas')
-            .update(dados)
-            .eq('id', idPessoa);
-        error = resposta.error;
-    }
-    
     if (error) {
-        mensagem.textContent = 'Erro ao salvar: ' + error.message;
+        mensagem.textContent = 'Erro ao cadastrar: ' + error.message;
     } else {
-        mensagem.textContent = "Dados salvos com sucesso";
+        mensagem.textContent = 'Pessoa cadastrada com sucesso';
         evento.target.reset();
-        document.getElementById('pessoa-id').value = '';
-        document.getElementById('botao-pessoa').textContent = 'Cadastrar pessoa';
-        document.getElementById('botao-cancelar').style.display = 'none';
-        mostrarBotaoSalvar(true);
         carregarPessoas();
-
     }
 });
 
-    // Cancela a ediçao e volta ao modo de cadastro
-document.getElementById('botao-cancelar').addEventListener('click', () => {
-    formPessoa.reset();
-    document.getElementById('pessoa-id').value = '';
-    document.getElementById('botao-pessoa').textContent = 'Cadastrar pessoa';
-    mostrarBotaoSalvar(true);
-    document.getElementById('botao-cancelar').style.display = 'none';
-});
-
-
-
+// Seção: edição de pessoas em janela modal
 async function preencherEdicao(id) {
-    // Busca só a pessoa com esse id
     const { data, error } = await supabaseClient
         .from('pessoas')
         .select('*')
@@ -207,35 +169,49 @@ async function preencherEdicao(id) {
         return;
     }
 
-    // Preenche os campos com os dados atuais
-    document.getElementById('pessoa-id').value = data.id;
-    document.getElementById('pessoa-nome').value = data.nome;
-    document.getElementById('pessoa-cpf').value = data.cpf;
-    document.getElementById('pessoa-telefone').value = data.telefone;
-    document.getElementById('pessoa-email').value = data.email;
-    document.getElementById('pessoa-nascimento').value = data.data_nascimento;
-    document.getElementById('pessoa-sexo').value = data.sexo;
+    document.getElementById('editar-id').value = data.id;
+    document.getElementById('editar-nome').value = data.nome;
+    document.getElementById('editar-cpf').value = data.cpf;
+    document.getElementById('editar-telefone').value = data.telefone;
+    document.getElementById('editar-email').value = data.email;
+    document.getElementById('editar-nascimento').value = data.data_nascimento;
+    document.getElementById('editar-sexo').value = data.sexo;
 
-    // Modo edição: começa mostrando só o Cancelar
-    document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
-    mostrarBotaoSalvar(false);
-    document.getElementById('botao-cancelar').style.display = 'inline-block';
-
-    // Ao mudar qualquer campo, aparece o Salvar
-    document.querySelectorAll('#form-pessoa input, #form-pessoa select').forEach((Campo) => {
-        Campo.addEventListener('input', () => mostrarBotaoSalvar(true), { once: true });
-        Campo.addEventListener('change', () => mostrarBotaoSalvar(true), { once: true });
-    });
+    document.getElementById('modal-editar').showModal();
 }
 
+document.getElementById('form-editar').addEventListener('submit', async (evento) => {
+    evento.preventDefault();
 
-    //Mostra ou esconde os botoes conforme o modo
-function mostrarBotaoSalvar(mostrar) {
-    document.getElementById('botao-pessoa').style.display = mostrar ? 'inline-block' : 'none';
-}
+    const id = document.getElementById('editar-id').value;
+    const dados = {
+        nome: document.getElementById('editar-nome').value,
+        cpf: document.getElementById('editar-cpf').value,
+        telefone: document.getElementById('editar-telefone').value,
+        email: document.getElementById('editar-email').value,
+        data_nascimento: document.getElementById('editar-nascimento').value,
+        sexo: document.getElementById('editar-sexo').value
+    };
 
+    const { error } = await supabaseClient
+        .from('pessoas')
+        .update(dados)
+        .eq('id', id);
 
-//  Excluir Pessoas
+    if (error) {
+        mensagem.textContent = 'Erro ao salvar: ' + error.message;
+    } else {
+        mensagem.textContent = 'Alterações salvas com sucesso';
+        document.getElementById('modal-editar').close();
+        carregarPessoas();
+    }
+});
+
+document.getElementById('botao-cancelar-modal').addEventListener('click', () => {
+    document.getElementById('modal-editar').close();
+});
+
+// Seção: exclusão de pessoas
 async function excluirPessoa(id) {
     const confirmar = confirm('Tem certeza que deseja excluir esta pessoa?');
     if (!confirmar) {
@@ -250,13 +226,13 @@ async function excluirPessoa(id) {
     if (error) {
         mensagem.textContent = 'Erro ao excluir: ' + error.message;
     } else {
-        mensagem.textContent = 'Pessoa excluida com sucesso';
+        mensagem.textContent = 'Pessoa excluída com sucesso';
         carregarPessoas();
     }
 }
 
-// Formatar CPF e Telefone
-function somenteNumeros(texto){
+// Seção: formatação de CPF, telefone, data e idade
+function somenteNumeros(texto) {
     return texto.replace(/\D/g, '');
 }
 
@@ -264,7 +240,7 @@ function formatarCpf(cpf) {
     const n = somenteNumeros(cpf);
     if (n.length !== 11) return cpf;
     return n.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
-}       
+}
 
 function formatarTelefone(telefone) {
     const n = somenteNumeros(telefone);

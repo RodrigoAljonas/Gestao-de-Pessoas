@@ -29,6 +29,29 @@
     </section>
 
     <p id="mensagem"></p>
+    
+    <!-- Janela de edição de pessoa -->
+<dialog id="modal-editar">
+  <h2>Editar pessoa</h2>
+  <form id="form-editar" method="dialog">
+    <input type="hidden" id="editar-id">
+    <input type="text" id="editar-nome" placeholder="Nome" required>
+    <input type="text" id="editar-cpf" placeholder="CPF" required>
+    <input type="tel" id="editar-telefone" placeholder="Telefone" required>
+    <input type="email" id="editar-email" placeholder="E-mail" required>
+    <input type="date" id="editar-nascimento" required>
+    <select id="editar-sexo" required>
+      <option value="Masculino">Masculino</option>
+      <option value="Feminino">Feminino</option>
+    </select>
+    <div class="acoes-modal">
+      <button type="button" id="botao-cancelar-modal">Cancelar</button>
+      <button type="submit" id="botao-salvar-modal">Salvar alterações</button>
+    </div>
+  </form>
+</dialog>
+
+
 
     <section id="area-pessoas" style="display: none;">
         <h2>Pessoas cadastradas</h2>
@@ -47,7 +70,6 @@
                 <option value="Feminino">Feminino</option>
             </select>
             <button type="submit" id="botao-pessoa">Cadastrar pessoa</button>
-            <button type="button" id="botao-cancelar" style="display: none;">Cancelar Alterações</button>
             <input type="text" id="busca-pessoa" placeholder="Buscar por nome, CPF, telefone ou e-mail">
         </form>
 
