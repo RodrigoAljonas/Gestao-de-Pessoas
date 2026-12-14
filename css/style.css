@@ -481,3 +481,33 @@ table:has(tbody:empty)::after {
     font-size: 1.125rem;
     color: var(--destaque);
 }
+
+.cabecalho {
+    grid-column: full;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 2rem;
+    padding: 1rem max(1rem, calc((100% - 68rem) / 2));
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho h1 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+#botao-sair {
+    margin: 0;
+    background: var(--superficie);
+    color: var(--perigo);
+    border-color: var(--perigo);
+}
+
+#botao-sair:hover {
+    background: var(--perigo-suave);
+    color: var(--perigo);
+}

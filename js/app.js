@@ -21,6 +21,7 @@ function aguardarConfirmacao(email) {
     }, 3000);
 }
 
+    //Mostrar Saudacao
 async function mostrarSaudacao() {
     const { data } = await supabaseClient.auth.getUser();
     const nome = data.user?.user_metadata?.nome;
@@ -32,13 +33,27 @@ async function mostrarSaudacao() {
     }
 }
 
+// Mostrar a Area de pessoas
 function mostrarAreaPessoas() {
     document.getElementById('area-cadastro').style.display = 'none';
     document.getElementById('area-login').style.display = 'none';
+    document.getElementById('botao-sair').style.display = 'inline-block';
     areaPessoas.style.display = 'block';
     mostrarSaudacao();
     carregarPessoas();
 }
+
+//logout
+document.getElementById('botao-sair').addEventListener('click', async () => {
+    await supabaseClient.auth.signOut();
+
+    document.getElementById('area-pessoas').style.display = 'none';
+    document.getElementById('saudacao').style.display = 'none';
+    document.getElementById('area-cadastro').style.display = 'block';
+    document.getElementById('area-login').style.display = 'block';
+    document.getElementById('botao-sair').style.display = 'none';
+    mensagem.textContent = 'Você saiu da conta';
+});
 
 // Seção: cadastro de usuários
 const formCadastro = document.getElementById('form-cadastro');  
