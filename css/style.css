@@ -401,3 +401,13 @@ table:has(tbody:empty)::after {
         transform: none;
     }
 }
+
+#botao-cancelar {
+    background: var(--perigo);
+    border-color: var(--perigo);
+}
+
+#botao-cancelar:hover {
+    background: var(--perigo);
+    filter: brightness(0.9);
+}

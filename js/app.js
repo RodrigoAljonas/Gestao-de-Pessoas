@@ -176,10 +176,23 @@ formPessoa.addEventListener('submit', async (evento) => {
         evento.target.reset();
         document.getElementById('pessoa-id').value = '';
         document.getElementById('botao-pessoa').textContent = 'Cadastrar pessoa';
+        document.getElementById('botao-cancelar').style.display = 'none';
+        mostrarBotaoSalvar(true);
         carregarPessoas();
 
     }
 });
+
+    // Cancela a ediçao e volta ao modo de cadastro
+document.getElementById('botao-cancelar').addEventListener('click', () => {
+    formPessoa.reset();
+    document.getElementById('pessoa-id').value = '';
+    document.getElementById('botao-pessoa').textContent = 'Cadastrar pessoa';
+    mostrarBotaoSalvar(true);
+    document.getElementById('botao-cancelar').style.display = 'none';
+});
+
+
 
 async function preencherEdicao(id) {
     // Busca só a pessoa com esse id
@@ -203,9 +216,24 @@ async function preencherEdicao(id) {
     document.getElementById('pessoa-nascimento').value = data.data_nascimento;
     document.getElementById('pessoa-sexo').value = data.sexo;
 
-    // Troca o texto do botão para indicar edição
+    // Modo edição: começa mostrando só o Cancelar
     document.getElementById('botao-pessoa').textContent = 'Salvar alterações';
+    mostrarBotaoSalvar(false);
+    document.getElementById('botao-cancelar').style.display = 'inline-block';
+
+    // Ao mudar qualquer campo, aparece o Salvar
+    document.querySelectorAll('#form-pessoa input, #form-pessoa select').forEach((Campo) => {
+        Campo.addEventListener('input', () => mostrarBotaoSalvar(true), { once: true });
+        Campo.addEventListener('change', () => mostrarBotaoSalvar(true), { once: true });
+    });
 }
+
+
+    //Mostra ou esconde os botoes conforme o modo
+function mostrarBotaoSalvar(mostrar) {
+    document.getElementById('botao-pessoa').style.display = mostrar ? 'inline-block' : 'none';
+}
+
 
 //  Excluir Pessoas
 async function excluirPessoa(id) {
