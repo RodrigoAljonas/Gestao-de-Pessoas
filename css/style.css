@@ -473,3 +473,11 @@ table:has(tbody:empty)::after {
     color: var(--texto);
     border-color: var(--texto-suave);
 }
+
+#saudacao {
+    grid-column: content;
+    justify-self: center;
+    margin: 1rem 0 0;
+    font-size: 1.125rem;
+    color: var(--destaque);
+}

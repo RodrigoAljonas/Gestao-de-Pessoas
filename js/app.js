@@ -6,46 +6,66 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 console.log('Cliente Supabase criado:', supabaseClient);
 
 // Seção: aguarda a confirmação do e-mail
-let verificacaoConfirmacao = null;
+let emailAguardado = null;
 
-function aguardarConfirmacao() {
+function aguardarConfirmacao(email) {
+    emailAguardado = email;
+
     verificacaoConfirmacao = setInterval(async () => {
         const { data } = await supabaseClient.auth.getSession();
 
-        if (data.session) {
+        if (data.session && data.session.user.email === emailAguardado) {
             clearInterval(verificacaoConfirmacao);
             mostrarAreaPessoas();
         }
     }, 3000);
 }
 
+async function mostrarSaudacao() {
+    const { data } = await supabaseClient.auth.getUser();
+    const nome = data.user?.user_metadata?.nome;
+
+    if (nome) {
+        const saudacao = document.getElementById('saudacao');
+        saudacao.textContent = `Olá, ${nome}`;
+        saudacao.style.display = 'block';
+    }
+}
+
 function mostrarAreaPessoas() {
     document.getElementById('area-cadastro').style.display = 'none';
     document.getElementById('area-login').style.display = 'none';
     areaPessoas.style.display = 'block';
+    mostrarSaudacao();
     carregarPessoas();
 }
 
 // Seção: cadastro de usuários
-const formCadastro = document.getElementById('form-cadastro');
+const formCadastro = document.getElementById('form-cadastro');  
 const mensagem = document.getElementById('mensagem');
 
 formCadastro.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    await supabaseClient.auth.signOut();
 
     const email = document.getElementById('cadastro-email').value;
     const senha = document.getElementById('cadastro-senha').value;
+    const nome = document.getElementById('cadastro-nome').value;
 
     const { error } = await supabaseClient.auth.signUp({
         email: email,
-        password: senha
+        password: senha,
+        options: {
+            data: { nome: nome }
+        }
     });
+    
 
     if (error) {
         mensagem.textContent = 'Erro ao cadastrar: ' + error.message;
     } else {
         mensagem.textContent = 'Conta criada! Confirme seu e-mail antes de entrar.';
-        aguardarConfirmacao();
+        aguardarConfirmacao(email);
     }
 });
 
