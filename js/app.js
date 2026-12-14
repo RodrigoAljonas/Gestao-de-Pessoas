@@ -114,18 +114,45 @@ function renderizarPessoas(pessoas) {
     });
 }
 
-// Seção: busca de pessoas
-document.getElementById('busca-pessoa').addEventListener('input', (evento) => {
-    const termo = evento.target.value.toLowerCase();
+// Seção: busca e filtros de pessoas
+function aplicarFiltros() {
+    const termo = document.getElementById('busca-pessoa').value.toLowerCase();
+    // CPF e telefone só entram na busca se o termo for um número (com ou sem pontuação)
+    const termoNumerico = /^[\d\s.()+-]+$/.test(termo) ? somenteNumeros(termo) : '';
+    const idadeMin = document.getElementById('filtro-idade-min').value;
+    const idadeMax = document.getElementById('filtro-idade-max').value;
+    const sexo = document.getElementById('filtro-sexo').value;
 
-    const filtradas = todasPessoas.filter((pessoa) =>
-        pessoa.nome.toLowerCase().includes(termo) ||
-        somenteNumeros(pessoa.cpf).includes(somenteNumeros(termo)) ||
-        somenteNumeros(pessoa.telefone).includes(somenteNumeros(termo)) ||
-        pessoa.email.toLowerCase().includes(termo)
-    );
+    const filtradas = todasPessoas.filter((pessoa) => {
+        const idade = calcularIdade(pessoa.data_nascimento);
+
+        const bateBusca =
+            pessoa.nome.toLowerCase().includes(termo) ||
+            (termoNumerico !== '' && somenteNumeros(pessoa.cpf).includes(termoNumerico)) ||
+            (termoNumerico !== '' && somenteNumeros(pessoa.telefone).includes(termoNumerico)) ||
+            pessoa.email.toLowerCase().includes(termo);
+
+        const bateIdadeMin = idadeMin === '' || idade >= Number(idadeMin);
+        const bateIdadeMax = idadeMax === '' || idade <= Number(idadeMax);
+        const bateSexo = sexo === '' || pessoa.sexo === sexo;
+
+        return bateBusca && bateIdadeMin && bateIdadeMax && bateSexo;
+    });
 
     renderizarPessoas(filtradas);
+}
+
+document.getElementById('busca-pessoa').addEventListener('input', aplicarFiltros);
+document.getElementById('filtro-idade-min').addEventListener('input', aplicarFiltros);
+document.getElementById('filtro-idade-max').addEventListener('input', aplicarFiltros);
+document.getElementById('filtro-sexo').addEventListener('change', aplicarFiltros);
+
+document.getElementById('botao-limpar-filtros').addEventListener('click', () => {
+    document.getElementById('busca-pessoa').value = '';
+    document.getElementById('filtro-idade-min').value = '';
+    document.getElementById('filtro-idade-max').value = '';
+    document.getElementById('filtro-sexo').value = '';
+    renderizarPessoas(todasPessoas);
 });
 
 // Seção: cadastro de pessoas

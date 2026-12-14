@@ -29,52 +29,62 @@
     </section>
 
     <p id="mensagem"></p>
-    
+
     <!-- Janela de edição de pessoa -->
-<dialog id="modal-editar">
-  <h2>Editar pessoa</h2>
-  <form id="form-editar" method="dialog">
-    <input type="hidden" id="editar-id">
-    <input type="text" id="editar-nome" placeholder="Nome" required>
-    <input type="text" id="editar-cpf" placeholder="CPF" required>
-    <input type="tel" id="editar-telefone" placeholder="Telefone" required>
-    <input type="email" id="editar-email" placeholder="E-mail" required>
-    <input type="date" id="editar-nascimento" required>
-    <select id="editar-sexo" required>
-      <option value="Masculino">Masculino</option>
-      <option value="Feminino">Feminino</option>
-    </select>
-    <div class="acoes-modal">
-      <button type="button" id="botao-cancelar-modal">Cancelar</button>
-      <button type="submit" id="botao-salvar-modal">Salvar alterações</button>
-    </div>
-  </form>
-</dialog>
-
-
+    <dialog id="modal-editar">
+        <h2>Editar pessoa</h2>
+        <form id="form-editar" method="dialog">
+            <input type="hidden" id="editar-id">
+            <input type="text" id="editar-nome" placeholder="Nome" required>
+            <input type="text" id="editar-cpf" placeholder="CPF" required>
+            <input type="tel" id="editar-telefone" placeholder="Telefone" required>
+            <input type="email" id="editar-email" placeholder="E-mail" required>
+            <input type="date" id="editar-nascimento" required>
+            <select id="editar-sexo" required>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+            </select>
+            <div class="acoes-modal">
+                <button type="button" id="botao-cancelar-modal">Cancelar</button>
+                <button type="submit" id="botao-salvar-modal">Salvar alterações</button>
+            </div>
+        </form>
+    </dialog>
 
     <section id="area-pessoas" style="display: none;">
         <h2>Pessoas cadastradas</h2>
 
-        <!-- Formulario para cadastrar uma pessoa -->
         <form id="form-pessoa">
             <input type="hidden" id="pessoa-id">
             <input type="text" id="pessoa-nome" placeholder="Nome" required>
             <input type="text" id="pessoa-cpf" placeholder="CPF" required>
             <input type="tel" id="pessoa-telefone" placeholder="Telefone" required>
             <input type="email" id="pessoa-email" placeholder="E-mail" required>
-            <input type="date" id="pessoa-nascimento" placeholder="Data Nascimento" required>
+            <input type="date" id="pessoa-nascimento" required>
             <select id="pessoa-sexo" required>
                 <option value="" hidden selected>Sexo</option>
                 <option value="Masculino">Masculino</option>
                 <option value="Feminino">Feminino</option>
             </select>
             <button type="submit" id="botao-pessoa">Cadastrar pessoa</button>
-            <input type="text" id="busca-pessoa" placeholder="Buscar por nome, CPF, telefone ou e-mail">
         </form>
 
+        <div id="area-busca">
+            <input type="text" id="busca-pessoa" placeholder="Buscar por nome, CPF, telefone ou e-mail">
+            <div id="filtros-pessoa">
+                <input type="number" id="filtro-idade-min" placeholder="Idade mínima" min="0">
+                <input type="number" id="filtro-idade-max" placeholder="Idade máxima" min="0">
+                <select id="filtro-sexo">
+                    <option value="">Todos os sexos</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Feminino">Feminino</option>
+                </select>
+                <button type="button" id="botao-limpar-filtros">Limpar filtros</button>
+            </div>
+        </div>
+
         <table border="1">
-           <thead>
+            <thead>
                 <tr>
                     <th>ID</th>
                     <th>Nome</th>
@@ -91,7 +101,7 @@
         </table>
     </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

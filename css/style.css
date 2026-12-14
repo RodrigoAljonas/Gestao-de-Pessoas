@@ -439,3 +439,37 @@ table:has(tbody:empty)::after {
     background: var(--perigo);
     border-color: var(--perigo);
 }
+
+#area-busca {
+    margin-bottom: 1.5rem;
+}
+
+#busca-pessoa {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    background: var(--superficie);
+}
+
+#filtros-pessoa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#filtros-pessoa input,
+#filtros-pessoa select {
+    flex: 1 1 10rem;
+    width: auto;
+}
+
+#botao-limpar-filtros {
+    background: var(--superficie);
+    color: var(--texto-suave);
+    border-color: var(--borda-campo);
+}
+
+#botao-limpar-filtros:hover {
+    background: var(--superficie-suave);
+    color: var(--texto);
+    border-color: var(--texto-suave);
+}
