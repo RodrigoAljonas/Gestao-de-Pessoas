@@ -197,11 +197,36 @@ document.getElementById('botao-limpar-filtros').addEventListener('click', () => 
     renderizarPessoas(todasPessoas);
 });
 
+// Seção: data de nascimento não pode ser futura
+function dataDeHoje() {
+    const agora = new Date();
+    agora.setMinutes(agora.getMinutes() - agora.getTimezoneOffset());
+    return agora.toISOString().slice(0, 10);
+}
+
+function limitarNascimento() {
+    const hoje = dataDeHoje();
+    document.getElementById('pessoa-nascimento').max = hoje;
+    document.getElementById('editar-nascimento').max = hoje;
+}
+
+function nascimentoFuturo(valor) {
+    if (valor > dataDeHoje()) {
+        mensagem.textContent = 'A data de nascimento não pode ser no futuro';
+        return true;
+    }
+    return false;
+}
+
+limitarNascimento();
+
 // Seção: cadastro de pessoas
 const formPessoa = document.getElementById('form-pessoa');
 
 formPessoa.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+
+    if (nascimentoFuturo(document.getElementById('pessoa-nascimento').value)) return;
 
     const dados = {
         nome: document.getElementById('pessoa-nome').value,
@@ -246,11 +271,14 @@ async function preencherEdicao(id) {
     document.getElementById('editar-nascimento').value = data.data_nascimento;
     document.getElementById('editar-sexo').value = data.sexo;
 
+    limitarNascimento();
     document.getElementById('modal-editar').showModal();
 }
 
 document.getElementById('form-editar').addEventListener('submit', async (evento) => {
     evento.preventDefault();
+
+    if (nascimentoFuturo(document.getElementById('editar-nascimento').value)) return;
 
     const id = document.getElementById('editar-id').value;
     const dados = {
