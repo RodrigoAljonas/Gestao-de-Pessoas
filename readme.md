@@ -41,7 +41,8 @@ Aplicação web com cadastro e login de usuários. Depois de entrar, o usuário 
 | `index.html` | Páginas e formulários: tela inicial (criar conta e entrar), área de pessoas e janela de edição |
 | `css/style.css` | Estilos, incluindo a versão para impressão (PDF) e a adaptação para celular |
 | `js/app.js` | Toda a lógica: autenticação, CRUD de pessoas, busca, filtros e exportação |
-| `readme.md` | Esta documentação |
+| `readme.md` | Esta documentação (especificação) |
+| `roteiro-de-testes.md` | Roteiro de testes manuais, para verificar a especificação |
 
 ## 5. Decisões de projeto
 
