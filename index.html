@@ -11,8 +11,14 @@
    <header class="cabecalho">
     <h1>Gestao de pessoas</h1>
     <div class="acoes-cabecalho">
-        <button type="button" id="botao-imprimir" style="display: none;">Imprimir / PDF</button>
-        <button type="button" id="botao-sair" style="display: none;">Sair</button>
+        <div class="menu-exportar" id="menu-exportar" style="display: none;">
+            <button type="button" class="botao-menu">Exportar</button>
+        <div class="opcoes-exportar">
+            <button type="button" id="botao-exportar-pdf">PDF</button>
+            <button type="button" id="botao-exportar-excel">Excel</button>
+        </div>
+    </div>
+    <button type="button" id="botao-sair" style="display: none;">Sair</button>
     </div>
     </header>
 

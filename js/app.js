@@ -38,19 +38,21 @@ function mostrarAreaPessoas() {
     document.getElementById('area-cadastro').style.display = 'none';
     document.getElementById('area-login').style.display = 'none';
     document.getElementById('botao-sair').style.display = 'inline-block';
-    document.getElementById('botao-imprimir').style.display = 'inline-block';
+    document.getElementById('menu-exportar').style.display = 'block';
     areaPessoas.style.display = 'block';
     mostrarSaudacao();
     carregarPessoas();
 }
 
-document.getElementById('botao-imprimir').addEventListener('click', () => {
-    window.print();
-});
 
 //logout
 document.getElementById('botao-sair').addEventListener('click', async () => {
     await supabaseClient.auth.signOut();
+
+    document.getElementById('menu-exportar').style.display = 'none';
+    todasPessoas = [];
+    pessoasExibidas = [];
+    listaPessoas.innerHTML = '';
 
     document.getElementById('area-pessoas').style.display = 'none';
     document.getElementById('saudacao').style.display = 'none';
@@ -115,6 +117,7 @@ formLogin.addEventListener('submit', async (evento) => {
 const areaPessoas = document.getElementById('area-pessoas');
 const listaPessoas = document.getElementById('lista-pessoas');
 let todasPessoas = [];
+let pessoasExibidas = [];
 
 async function carregarPessoas() {
     const { data, error } = await supabaseClient
@@ -133,6 +136,7 @@ async function carregarPessoas() {
 
 function renderizarPessoas(pessoas) {
     listaPessoas.innerHTML = '';
+    pessoasExibidas = pessoas;
 
     pessoas.forEach((pessoa) => {
         listaPessoas.innerHTML += `
@@ -337,3 +341,42 @@ function calcularIdade(dataNascimento) {
 
     return idade;
 }
+
+//Exportar PDF
+document.getElementById('botao-exportar-pdf').addEventListener('click', () => {
+    window.print();
+});
+
+
+
+// Seção: exportação para Excel (CSV)
+function exportarExcel() {
+    const cabecalho = ['ID', 'Nome', 'CPF', 'Telefone', 'Nascimento', 'Idade', 'Sexo', 'Email'];
+
+    const linhas = pessoasExibidas.map((pessoa) => [
+        pessoa.id,
+        pessoa.nome,
+        formatarCpf(pessoa.cpf),
+        formatarTelefone(pessoa.telefone),
+        formatarData(pessoa.data_nascimento),
+        calcularIdade(pessoa.data_nascimento),
+        pessoa.sexo,
+        pessoa.email
+    ]);
+
+    const conteudo = [cabecalho, ...linhas]
+        .map((linha) => linha.map((campo) => `"${String(campo).replace(/"/g, '""')}"`).join(';'))
+        .join('\r\n');
+
+    const blob = new Blob(['\uFEFF' + conteudo], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'pessoas.csv';
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+document.getElementById('botao-exportar-excel').addEventListener('click', exportarExcel);

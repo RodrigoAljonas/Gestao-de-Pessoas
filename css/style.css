@@ -609,14 +609,47 @@ table:has(tbody:empty)::after {
     }
 }
 
-#botao-imprimir {
+.menu-exportar {
+    position: relative;
+}
+
+.opcoes-exportar {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 8rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    z-index: 10;
+}
+
+.menu-exportar:hover .opcoes-exportar,
+.menu-exportar:focus-within .opcoes-exportar {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-exportar .botao-menu,
+.opcoes-exportar button {
+    width: 100%;
     min-height: 2rem;
     padding: 0.25rem 0.75rem;
     font-size: 0.875rem;
+    text-align: left;
 }
 
-.acoes-cabecalho {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
+.opcoes-exportar button {
+    background: var(--superficie);
+    color: var(--texto);
+    border: 0;
+}
+
+.opcoes-exportar button:hover {
+    background: var(--destaque-suave);
+    color: var(--destaque);
 }
