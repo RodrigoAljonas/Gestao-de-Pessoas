@@ -653,3 +653,177 @@ table:has(tbody:empty)::after {
     background: var(--destaque-suave);
     color: var(--destaque);
 }
+/* ---------- Tela inicial: conteúdo extra ---------- */
+
+/* O app.js esconde o login ao entrar; o conteúdo extra some junto */
+body:has(#area-login[style*="none"]) .so-inicial {
+    display: none;
+}
+
+.inicial-apresentacao {
+    grid-column: content;
+    margin: 0 0.75rem 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: var(--destaque-suave);
+    border: 1px solid oklch(0.85 0.06 252);
+    border-radius: var(--raio-painel);
+}
+
+.inicial-apresentacao h2 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.inicial-apresentacao p {
+    max-width: 46ch;
+    margin: 0 auto;
+    color: var(--texto-suave);
+    font-size: 1.0625rem;
+}
+
+.inicial-recursos {
+    grid-column: content;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0.75rem 0;
+}
+
+.inicial-recursos article {
+    padding: 1.25rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-painel);
+    box-shadow: var(--sombra);
+}
+
+.inicial-recursos svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.875rem;
+    padding: 0.625rem;
+    fill: none;
+    stroke: var(--destaque);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    background: var(--destaque-suave);
+    border-radius: var(--raio);
+}
+
+.inicial-recursos h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.inicial-recursos p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+}
+
+.inicial-passos {
+    grid-column: content;
+    margin: 2.5rem 0.75rem 0;
+}
+
+.inicial-passos h2 {
+    text-align: center;
+}
+
+.inicial-passos ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+}
+
+.inicial-passos li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+    position: relative;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-painel);
+}
+
+.inicial-passos li::before {
+    counter-increment: passo;
+    content: counter(passo);
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--superficie);
+    background: var(--destaque);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.inicial-passos span {
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+}
+
+.inicial-rodape {
+    grid-column: content;
+    margin: 2.5rem 0 0;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 60rem) {
+    .inicial-recursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 40rem) {
+    .inicial-apresentacao,
+    .inicial-recursos,
+    .inicial-passos {
+        margin-inline: 0;
+    }
+
+    .inicial-apresentacao h2 {
+        font-size: 1.625rem;
+    }
+
+    .inicial-recursos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inicial-passos ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Cabeçalho: Exportar ao lado de Sair ---------- */
+
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.acoes-cabecalho .botao-menu,
+.acoes-cabecalho #botao-sair {
+    min-height: 2.25rem;
+}
+
+/* Em telas largas, os botões ficam um pouco mais para o canto */
+@media (min-width: 72rem) {
+    .acoes-cabecalho {
+        margin-right: -2rem;
+    }
+}

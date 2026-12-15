@@ -22,6 +22,12 @@
     </div>
     </header>
 
+    <!-- Conteúdo extra da tela inicial (some depois do login) -->
+    <section class="inicial-apresentacao so-inicial">
+        <h2>Cadastro de pessoas</h2>
+        <p>Crie sua conta para cadastrar, buscar, editar e exportar os dados das pessoas que você registrar.</p>
+    </section>
+
     <section id="area-cadastro">
         <h2>Criar conta</h2>
         <form id="form-cadastro">
@@ -42,6 +48,39 @@
     </section>
 
     <p id="mensagem"></p>
+
+    <section class="inicial-recursos so-inicial" aria-label="O que o sistema faz">
+        <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            <h3>Cadastro completo</h3>
+            <p>Nome, CPF, telefone, e-mail, nascimento e sexo de cada pessoa.</p>
+        </article>
+        <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <h3>Busca e filtros</h3>
+            <p>Procure por nome, CPF, telefone ou e-mail e filtre por idade e sexo.</p>
+        </article>
+        <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            <h3>Exportação</h3>
+            <p>Leve a lista para fora do sistema em PDF ou Excel.</p>
+        </article>
+        <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <h3>Dados só seus</h3>
+            <p>Cada conta enxerga apenas os cadastros que ela mesma criou.</p>
+        </article>
+    </section>
+
+    <section class="inicial-passos so-inicial" aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos">Como começar</h2>
+        <ol>
+            <li><b>Crie sua conta</b><span>Informe nome, e-mail e uma senha de pelo menos 6 caracteres.</span></li>
+            <li><b>Confirme o e-mail</b><span>Abra o link que enviamos para ativar o acesso.</span></li>
+            <li><b>Entre e cadastre</b><span>Faça login e comece a registrar as pessoas.</span></li>
+        </ol>
+    </section>
+
 
     <!-- Janela de edição de pessoa -->
     <dialog id="modal-editar">
