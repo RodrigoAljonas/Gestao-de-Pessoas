@@ -502,6 +502,9 @@ table:has(tbody:empty)::after {
 
 #botao-sair {
     margin: 0;
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
     background: var(--superficie);
     color: var(--perigo);
     border-color: var(--perigo);
@@ -510,4 +513,110 @@ table:has(tbody:empty)::after {
 #botao-sair:hover {
     background: var(--perigo-suave);
     color: var(--perigo);
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 1.5cm;
+    }
+
+    body {
+        background: #ffffff;
+        padding: 0;
+        display: block;
+    }
+
+    .cabecalho,
+    #form-cadastro,
+    #form-login,
+    #area-cadastro,
+    #area-login,
+    #form-pessoa,
+    #area-busca,
+    #botao-sair,
+    #botao-imprimir,
+    #mensagem,
+    #modal-editar,
+    td:last-child {
+        display: none !important;
+    }
+
+    #saudacao {
+        display: none !important;
+    }
+
+    #area-pessoas {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    h2 {
+        font-size: 1rem;
+        margin: 0 0 0.75rem;
+    }
+
+    table {
+        display: table !important;
+        width: 100%;
+        border: 1px solid #cccccc;
+        border-collapse: collapse;
+        font-size: 9pt;
+    }
+
+    thead {
+        display: table-header-group !important;
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+
+    tbody {
+        display: table-row-group !important;
+    }
+
+    tr {
+        display: table-row !important;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    th,
+    td {
+        display: table-cell !important;
+        border: 1px solid #cccccc;
+        padding: 4px 6px;
+        white-space: nowrap;
+        font-weight: normal;
+    }
+
+    td::before {
+        content: none !important;
+    }
+
+    th {
+        background: #f0f0f0;
+        font-weight: bold;
+    }
+}
+
+#botao-imprimir {
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.acoes-cabecalho {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
 }

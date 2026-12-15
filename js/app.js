@@ -38,10 +38,15 @@ function mostrarAreaPessoas() {
     document.getElementById('area-cadastro').style.display = 'none';
     document.getElementById('area-login').style.display = 'none';
     document.getElementById('botao-sair').style.display = 'inline-block';
+    document.getElementById('botao-imprimir').style.display = 'inline-block';
     areaPessoas.style.display = 'block';
     mostrarSaudacao();
     carregarPessoas();
 }
+
+document.getElementById('botao-imprimir').addEventListener('click', () => {
+    window.print();
+});
 
 //logout
 document.getElementById('botao-sair').addEventListener('click', async () => {
